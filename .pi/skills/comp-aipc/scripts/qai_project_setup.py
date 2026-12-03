@@ -19,7 +19,7 @@ Usage
 -----
 Run from the skill directory (do NOT copy this script to the project folder):
 
-    python skills/comp-aipc/scripts/qai_project_setup.py  [project_dir]  [options]
+    python .pi/skills/comp-aipc/scripts/qai_project_setup.py  [project_dir]  [options]
 
 Arguments
 ---------
@@ -56,7 +56,7 @@ _AGENTS_HEADER = f"""\n
 {_AIPC_AGENTS_SENTINEL}
 <!-- AIPC Toolkit Agent Definitions                                  -->
 <!-- Appended automatically by qai_project_setup.py                  -->
-<!-- Source: skills/comp-aipc/assets/qai_AGENTS.md               -->
+<!-- Source: .pi/skills/comp-aipc/assets/qai_AGENTS.md               -->
 <!-- ----------------------------------------------------------------->
 
 """
