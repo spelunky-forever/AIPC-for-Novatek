@@ -10,33 +10,31 @@
 ## Config
 
 ```text
-PROJECT_NAME     = 
-MODEL_NAME       = 
-QAIRT_ENV_SETUP  = /home/spelunky-forever/workplace/AIPC-for-Novatek/env_setup.sh
-QAIRT_ROOT       = /home/spelunky-forever/workplace/AIPC-for-Novatek
+PROJECT_NAME       = resnet50
+MODEL_NAME         = resnet50
+QAIRT_ENV_SETUP    = /home/spelunky-forever/workplace/AIPC-for-Novatek/env_setup.sh
+QAIRT_ROOT         = /home/spelunky-forever/workplace/AIPC-for-Novatek
 
-FLOW             = <!-- QNN (default) | SNPE -->
-SRC_FRAMEWORK    = <!-- PyTorch (default) | ONNX -->
-HOST_DEVICE      = X86 LINUX
-CONTEXT_BINARY_GEN = YES
+FLOW               = QNN        # QNN | SNPE
+SRC_FRAMEWORK      = PyTorch    # PyTorch | ONNX
 HOST_DEVICE        = X86 LINUX
 HOST_ARCH          = x86_64-linux-clang
 TARGET_ARCH        = x86_64-linux-clang
-SOC_ID        = 0 
-DSP_ARCH      = v73 
+SOC_ID             = 67         # VENTUNO Q (QCS8275) = 67
+DSP_ARCH           = v75        # VENTUNO Q (QCS8275) = v75
 
-PRECISION        = <!-- FP16 (default) | FP32 | INT8 | A16W8 | INT4 | A8W4 -->
-QUANT_TOOL       = <!-- QAIRT (default) | AIMET (Linux only, advanced PTQ) -->
-CONTEXT_BINARY_GEN = <!-- YES (default) | NO (use raw .so/.dll directly) -->
-OPTIMIZE_LAYOUT  = <!-- NO (default) | YES (QNN only: final pass removing --preserve_io) -->
+PRECISION          = FP16       # FP16 | FP32 | INT8 | A16W8 | INT4 | A8W4
+QUANT_TOOL         = QAIRT      # QAIRT | AIMET (Linux only, advanced PTQ)
+CONTEXT_BINARY_GEN = YES        # YES | NO (use raw .so/.dll directly)
+OPTIMIZE_LAYOUT    = NO         # NO | YES (QNN only: final pass removing --preserve_io)
 
 # Required when PRECISION is quantized (INT8 / A16W8 / INT4 / A8W4):
-CALIBRATION_DATA = <!-- path to image folder, raw folder, or list file -->
-CALIB_RAW_DIR    = <!-- calib_data (default) -->
-CALIB_LIST       = <!-- calibration_list.txt (default) -->
+CALIBRATION_DATA   = 
+CALIB_RAW_DIR      = calib_data
+CALIB_LIST         = calibration_list.txt
 
-OUTPUT_DIR       = <!-- qairt_output (default) -->
-ONNX_FILE        = {MODEL_NAME}.onnx
+OUTPUT_DIR         = qairt_output
+ONNX_FILE          = {MODEL_NAME}.onnx
 # For multi-component models (SD, Whisper, CLIP), use COMPONENTS + ONNX_DIR per references/complex_models.md
 ```
 
