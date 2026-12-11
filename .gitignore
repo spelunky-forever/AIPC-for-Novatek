@@ -1,5 +1,5 @@
 /toolchains
-/models
+models/
 /onnx_models
 __pycache__/
 *.py[cod]
@@ -9,6 +9,8 @@ qairt_output/
 *.bin
 *.onnx
 *.onnx.data
+*.safetensors
+*.weight
 aipc
 *.npy
 real_inference_output.txt
